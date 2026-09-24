@@ -1,0 +1,390 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #f97316;
+  --primary-hover: #ea580c;
+  --surface: #ffffff;
+  --text-main: #1f2937;
+  --text-muted: #4b5563;
+  --border: #e5e7eb;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+/* --- Main Website Background: Campus Building Image --- */
+body {
+  background: 
+    linear-gradient(rgba(10, 15, 25, 0.45), rgba(10, 15, 25, 0.65)),
+    url('https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1920&auto=format&fit=crop') no-repeat center center fixed !important;
+  background-size: cover !important;
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* --- Navbar with Colorful Vector Background --- */
+nav.navbar, nav {
+  background: 
+    linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)),
+    url('https://static.vecteezy.com/system/resources/thumbnails/085/081/743/small/colorful-school-workspace-icon-set-with-laptop-monitor-keyboard-books-calendar-headphones-desk-lamp-stationery-organizer-and-study-essentials-in-flat-cartoon-style-vector.jpg') no-repeat center center !important;
+  background-size: cover !important;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 1rem 3rem !important;
+  border-bottom: 1px solid var(--border) !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* --- Sunset Orange & Amber Gradient for Logo --- */
+.logo {
+  font-size: 1.5rem !important;
+  font-weight: 800 !important;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #dc2626 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+  transition: transform 0.2s ease;
+}
+
+.logo:hover {
+  transform: scale(1.02);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  align-items: center;
+  margin-bottom: 0 !important;
+  padding-left: 0 !important;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #1f2937 !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover {
+  color: #f97316 !important;
+}
+
+/* --- Buttons --- */
+.btn, button, .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 0.92rem !important;
+  padding: 0.75rem 1.25rem !important;
+  border-radius: 10px !important;
+  border: none !important;
+  cursor: pointer;
+  transition: background 0.15s ease !important;
+  text-decoration: none !important;
+}
+
+/* --- Sunset Orange Gradient for Primary / Register Buttons --- */
+.btn-primary, nav .btn-primary {
+  background: linear-gradient(135deg, #f97316, #ea580c) !important;
+  color: #ffffff !important;
+}
+
+.btn-primary:hover, nav .btn-primary:hover {
+  background: linear-gradient(135deg, #ea580c, #c2410c) !important;
+  opacity: 1 !important;
+  color: #ffffff !important;
+}
+
+.btn-outline, .btn-secondary {
+  background-color: rgba(255, 255, 255, 0.7) !important;
+  color: #1f2937 !important;
+  border: 1px solid var(--border) !important;
+}
+
+.btn-outline:hover, .btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  color: #111827 !important;
+}
+
+/* --- Layout Container --- */
+.container {
+  max-width: 1200px !important;
+  margin: 2.5rem auto !important;
+  padding: 0 1.5rem !important;
+}
+
+/* --- Hero Section & Entry Animation --- */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero {
+  background: transparent !important;
+  border: none !important;
+  padding: 2.5rem 0;
+  margin-bottom: 2rem;
+  animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+.hero h1 {
+  font-size: 2.75rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+  letter-spacing: -1px;
+  color: #ffffff !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+  opacity: 0;
+}
+
+.hero p {
+  color: #f3f4f6 !important;
+  font-size: 1.1rem;
+  max-width: 600px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+  opacity: 0;
+}
+
+/* --- Centered Box Format for Forms / Login --- */
+form, .login-box, .auth-container, .card-form {
+  max-width: 440px !important;
+  width: 100% !important;
+  margin: 2rem auto !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(10px);
+  padding: 2.5rem !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.25rem !important;
+}
+
+form input, .login-box input, .auth-container input,
+form select, .login-box select, .auth-container select {
+  width: 100% !important;
+  padding: 0.85rem 1rem !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+}
+
+form input:focus, .login-box input:focus, .auth-container input:focus {
+  border-color: #f97316 !important;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15) !important;
+  outline: none;
+}
+
+/* --- Professional Profile Card Design --- */
+.profile-card-box {
+  max-width: 650px !important;
+  width: 100% !important;
+  margin: 3rem auto !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(12px);
+  padding: 2.5rem !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2rem !important;
+}
+
+.profile-top {
+  display: flex !important;
+  align-items: center !important;
+  gap: 1.75rem !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding-bottom: 2rem !important;
+}
+
+.profile-img {
+  width: 90px !important;
+  height: 90px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  border: 3px solid #f97316 !important;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.2);
+  flex-shrink: 0;
+}
+
+.profile-details h2 {
+  color: #111827 !important;
+  font-weight: 800 !important;
+  font-size: 1.6rem !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.profile-details .email-text {
+  color: #4b5563 !important;
+  font-size: 0.95rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.role-badge {
+  display: inline-block;
+  font-size: 0.82rem !important;
+  color: #ea580c !important;
+  background-color: rgba(249, 115, 22, 0.1);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-weight: 700 !important;
+}
+
+.profile-actions-area h3 {
+  font-size: 1.15rem !important;
+  color: #111827 !important;
+  font-weight: 700 !important;
+  margin-bottom: 1rem !important;
+}
+
+.action-buttons {
+  display: flex !important;
+  gap: 1rem !important;
+}
+
+.action-buttons .btn {
+  flex: 1 !important;
+}
+
+
+/* ==========================================================
+   UPDATED SEARCH BAR / FILTERS SECTION (Frosted Glass + Emojis)
+   ========================================================== */
+
+.filters, .search-bar, .search-box, .filter-section, div[class*="search"], div[class*="filter"] {
+  position: relative !important;
+  display: flex !important;
+  gap: 1rem !important;
+  margin-bottom: 2.5rem !important;
+  flex-wrap: wrap !important;
+  background: rgba(255, 255, 255, 0.45) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  padding: 1.75rem !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
+  overflow: visible !important;
+}
+
+.filters input, .filters select,
+.search-bar input, .search-bar select,
+.search-box input, .search-box select {
+  padding: 0.75rem 1rem !important;
+  border: 1px solid rgba(249, 115, 22, 0.35) !important;
+  border-radius: 10px !important;
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02) !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Sunset Orange Focus Glow */
+.filters input:focus, .filters select:focus,
+.search-bar input:focus, .search-bar select:focus,
+.search-box input:focus, .search-box select:focus {
+  border-color: #f97316 !important;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2) !important;
+  outline: none !important;
+}
+
+/* Subtle Floating Background Emojis/Icons */
+.filters::before, .search-bar::before, .search-box::before {
+  content: "📚 🎓 ✏️ 💻 ☕";
+  position: absolute;
+  top: -35px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-around;
+  font-size: 1.25rem;
+  opacity: 0.5;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  animation: barFloat 4s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes barFloat {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-6px); }
+}
+
+
+/* --- Cards & Grid --- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.75rem;
+}
+
+.card {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 1.25rem !important;
+}
+
+.card-title {
+  color: #111827 !important;
+  font-weight: 600 !important;
+  font-size: 1.05rem;
+}
+
+.card-text {
+  color: #4b5563 !important;
+  font-size: 0.9rem;
+}

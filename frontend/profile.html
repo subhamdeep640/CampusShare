@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - CampusShare</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <a href="index.html" class="logo">CampusShare</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Marketplace</a></li>
+      <li><a href="post-item.html">Post Item</a></li>
+      <li><a href="my-items.html">My Listings</a></li>
+      <li><a href="requests.html">Manage Requests</a></li>
+      <li><a href="my-requests.html">My Requests</a></li>
+      <li><a href="profile.html" class="btn btn-outline" style="background: #2563eb; color: white;">My Profile</a></li>
+      <li><a href="#" id="logout-btn" class="btn-primary" style="background:#ef4444;">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Container / Profile Card Box -->
+  <div class="container" style="margin-top: 2rem;">
+    <div class="profile-card-box" style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 2rem; max-width: 600px; margin: auto; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+      <div class="profile-top" style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem;">
+        <img id="profile-img" src="" alt="User Avatar" class="profile-img" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover;">
+        <div class="profile-details">
+          <h2 id="profile-name" style="margin: 0; font-size: 1.5rem;">Loading...</h2>
+          <p id="profile-email" class="email-text" style="color: #6b7280; margin: 0.3rem 0;">Loading...</p>
+          <span class="role-badge" style="background: #e0f2fe; color: #0369a1; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.85rem; font-weight: 600;">Role: Student / Seller</span>
+        </div>
+      </div>
+
+      <div class="profile-actions-area">
+        <h3 style="font-size: 1.2rem; border-top: 1px solid #e5e7eb; padding-top: 1rem;">Account Actions</h3>
+        <div class="action-buttons" style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+          <button id="edit-profile-btn" class="btn btn-primary" style="background: #2563eb; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">Edit Profile</button>
+          <button class="btn btn-secondary" onclick="window.location.href='my-items.html'" style="background: #4b5563; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">My Listed Items</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script to load dynamic profile data & fix actions -->
+  <script>
+    const token = localStorage.getItem('token');
+    
+    if (!token) {
+      alert('Please login first!');
+      window.location.href = 'login.html';
+    }
+
+    // Logout handler - ab yeh token aur user dono ko properly clear karega
+    document.getElementById('logout-btn').addEventListener('click', (e) => {
+      e.preventDefault();
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.href = 'index.html';
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        // Backend se fresh profile data fetch karenge taaki purana data na dikhe
+        const res = await fetch('http://localhost:5000/api/auth/me', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+          throw new Error('Failed to fetch profile');
+        }
+
+        const user = data.data || data.user;
+        
+        // LocalStorage ko bhi update kar dete hain
+        localStorage.setItem('user', JSON.stringify(user));
+
+        // UI par data inject karna
+        document.getElementById('profile-name').innerText = user.name || 'User';
+        document.getElementById('profile-email').innerText = user.email || '';
+
+        if (user.image) {
+          document.getElementById('profile-img').src = user.image.startsWith('http') ? user.image : `http://localhost:5000${user.image}`;
+        } else {
+          document.getElementById('profile-img').src = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=300&auto=format&fit=crop';
+        }
+      } catch (err) {
+        console.error('Error loading profile:', err);
+        // Fallback to localStorage agar API call mein koi issue ho
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (user) {
+          document.getElementById('profile-name').innerText = user.name || 'User';
+          document.getElementById('profile-email').innerText = user.email || '';
+          document.getElementById('profile-img').src = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=300&auto=format&fit=crop';
+        }
+      }
+    });
+
+    // Edit Profile Functionality
+    document.getElementById('edit-profile-btn').addEventListener('click', () => {
+      const newName = prompt('Enter your new name:');
+      if (!newName) return;
+
+      // Agar aap profile update ka API route banana chahein ya filhal local update karna chahein
+      alert('Profile update feature can be linked with your backend update API route!');
+    });
+  </script>
+
+</body>
+</html>
