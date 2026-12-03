@@ -48,6 +48,9 @@ app.use('/api/upload', uploadRoutes);
 app.use('/api/requests',requestRoutes);
 // Centralized error handling middleware
 app.use((err, req, res, next) => {
+  if (res.headersSent) {
+    return next(err);
+  }
   const statusCode = err.statusCode || 500;
   res.status(statusCode).json({
     success: false,

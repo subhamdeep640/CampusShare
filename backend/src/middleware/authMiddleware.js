@@ -10,6 +10,7 @@ const protect = async (req, res, next) => {
       req.user = await User.findById(decoded.id).select('-password');
       return next(); // Yahan return lagana ek acchi practice hai
     } catch (error) {
+      console.error(error);
       return res.status(401).json({ success: false, message: 'Not authorized, token failed try again' });
     }
   }

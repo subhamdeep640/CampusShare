@@ -1,4 +1,4 @@
-const mongoose=require('mongoose')
+const mongoose=require('mongoose');
 const requestSchema=new mongoose.Schema({
     item:{
         type:mongoose.Schema.ObjectId,
@@ -25,4 +25,4 @@ const requestSchema=new mongoose.Schema({
         default:'pending'
     }
 },{timestamps:true});
-module.exports=mongoose.model('request',requestSchema)
+module.exports=mongoose.model('request',requestSchema);
